@@ -1,0 +1,29 @@
+@page
+@model LibraryMvvm.Pages.Users.CreateModel
+
+@{
+    ViewData["Title"] = "Cadastrar usuário";
+}
+
+<h1>Cadastrar usuário</h1>
+
+<div asp-validation-summary="All" class="text-danger"></div>
+
+<form method="post">
+    <div class="mb-3">
+        <label asp-for="NewUser.Name" class="form-label"></label>
+        <input asp-for="NewUser.Name" class="form-control" />
+        <span asp-validation-for="NewUser.Name" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="NewUser.Email" class="form-label"></label>
+        <input asp-for="NewUser.Email" class="form-control" />
+        <span asp-validation-for="NewUser.Email" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Salvar</button>
+    <a asp-page="Index" class="btn btn-secondary">Cancelar</a>
+</form>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

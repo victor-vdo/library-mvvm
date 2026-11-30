@@ -1,0 +1,39 @@
+@page
+@model LibraryMvvm.Pages.Books.CreateModel
+
+@{
+    ViewData["Title"] = "Cadastrar livro";
+}
+
+<h1>Cadastrar livro</h1>
+
+<div asp-validation-summary="All" class="text-danger"></div>
+
+<form method="post">
+    <div class="mb-3">
+        <label asp-for="Book.Title" class="form-label"></label>
+        <input asp-for="Book.Title" class="form-control" />
+        <span asp-validation-for="Book.Title" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Book.Author" class="form-label"></label>
+        <input asp-for="Book.Author" class="form-control" />
+        <span asp-validation-for="Book.Author" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Book.ISBN" class="form-label"></label>
+        <input asp-for="Book.ISBN" class="form-control" />
+        <span asp-validation-for="Book.ISBN" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Book.Year" class="form-label"></label>
+        <input asp-for="Book.Year" class="form-control" />
+        <span asp-validation-for="Book.Year" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Salvar</button>
+    <a asp-page="Index" class="btn btn-secondary">Cancelar</a>
+</form>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

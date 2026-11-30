@@ -1,0 +1,78 @@
+@page
+@model LibraryMvvm.Pages.Books.IndexModel
+
+@{
+    ViewData["Title"] = "Livros";
+}
+
+<h1>Livros</h1>
+
+@if (Model.SuccessMessage != null)
+{
+    <div class="alert alert-success">@Model.SuccessMessage</div>
+}
+@if (Model.ErrorMessage != null)
+{
+    <div class="alert alert-danger">@Model.ErrorMessage</div>
+}
+
+<p>
+    <a asp-page="Create" class="btn btn-primary">Cadastrar novo livro</a>
+</p>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-auto">
+        <input type="text" asp-for="Title" class="form-control" placeholder="Título" />
+    </div>
+    <div class="col-auto">
+        <input type="text" asp-for="Author" class="form-control" placeholder="Autor" />
+    </div>
+    <div class="col-auto">
+        <input type="number" asp-for="Year" class="form-control" placeholder="Ano" />
+    </div>
+    <div class="col-auto form-check mt-2">
+        <input type="checkbox" asp-for="OnlyActive" class="form-check-input" />
+        <label class="form-check-label">Apenas ativos</label>
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-outline-secondary">Filtrar</button>
+        <a asp-page="Index" class="btn btn-outline-secondary">Limpar</a>
+    </div>
+</form>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Título</th>
+            <th>Autor</th>
+            <th>ISBN</th>
+            <th>Ano</th>
+            <th>Status</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var book in Model.Books)
+    {
+        <tr>
+            <td>@book.Title</td>
+            <td>@book.Author</td>
+            <td>@book.ISBN</td>
+            <td>@book.Year</td>
+            <td>@(book.Active ? "Ativo" : "Removido")</td>
+            <td>
+                <a asp-page="Details" asp-route-id="@book.Id" class="btn btn-sm btn-outline-primary">Detalhes</a>
+                @if (book.Active)
+                {
+                    <a asp-page="Delete" asp-route-id="@book.Id" class="btn btn-sm btn-outline-danger">Remover</a>
+                }
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+@if (!Model.Books.Any())
+{
+    <p>Nenhum livro encontrado.</p>
+}

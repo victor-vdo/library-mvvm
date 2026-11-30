@@ -1,0 +1,72 @@
+@page
+@model LibraryMvvm.Pages.Loans.IndexModel
+
+@{
+    ViewData["Title"] = "Empréstimos";
+}
+
+<h1>Empréstimos</h1>
+
+@if (Model.SuccessMessage != null)
+{
+    <div class="alert alert-success">@Model.SuccessMessage</div>
+}
+@if (Model.ErrorMessage != null)
+{
+    <div class="alert alert-danger">@Model.ErrorMessage</div>
+}
+
+<p>
+    <a asp-page="Create" class="btn btn-primary">Novo empréstimo</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Livro</th>
+            <th>Usuário</th>
+            <th>Data do empréstimo</th>
+            <th>Devolução prevista</th>
+            <th>Situação</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var loan in Model.Loans)
+    {
+        <tr>
+            <td>@loan.Book?.Title</td>
+            <td>@loan.User?.Name</td>
+            <td>@loan.LoanDate.ToString("dd/MM/yyyy")</td>
+            <td>@loan.DueDate.ToString("dd/MM/yyyy")</td>
+            <td>
+                @if (loan.Returned)
+                {
+                    <span class="badge bg-success">@loan.StatusMessage</span>
+                }
+                else if (loan.DaysLate > 0)
+                {
+                    <span class="badge bg-danger">@loan.StatusMessage</span>
+                }
+                else
+                {
+                    <span class="badge bg-info text-dark">@loan.StatusMessage</span>
+                }
+            </td>
+            <td>
+                @if (!loan.Returned)
+                {
+                    <form method="post" asp-page-handler="Return" asp-route-id="@loan.Id" class="d-inline">
+                        <button type="submit" class="btn btn-sm btn-outline-primary">Devolver</button>
+                    </form>
+                }
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+@if (!Model.Loans.Any())
+{
+    <p>Nenhum empréstimo cadastrado.</p>
+}

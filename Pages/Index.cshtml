@@ -1,0 +1,15 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Sistema de Gerenciamento de Biblioteca</h1>
+    <p>Versão ASP.NET Core Razor Pages (MVVM) do projeto original em Console Application.</p>
+    <div class="d-flex justify-content-center gap-2 mt-4">
+        <a asp-page="/Books/Index" class="btn btn-outline-primary">Livros</a>
+        <a asp-page="/Users/Index" class="btn btn-outline-primary">Usuários</a>
+        <a asp-page="/Loans/Index" class="btn btn-outline-primary">Empréstimos</a>
+    </div>
+</div>

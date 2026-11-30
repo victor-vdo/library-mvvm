@@ -1,0 +1,42 @@
+@page
+@model LibraryMvvm.Pages.Users.IndexModel
+
+@{
+    ViewData["Title"] = "Usuários";
+}
+
+<h1>Usuários</h1>
+
+@if (Model.SuccessMessage != null)
+{
+    <div class="alert alert-success">@Model.SuccessMessage</div>
+}
+
+<p>
+    <a asp-page="Create" class="btn btn-primary">Cadastrar novo usuário</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Nome</th>
+            <th>E-mail</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var user in Model.Users)
+    {
+        <tr>
+            <td>@user.Name</td>
+            <td>@user.Email</td>
+            <td>@(user.Active ? "Ativo" : "Inativo")</td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+@if (!Model.Users.Any())
+{
+    <p>Nenhum usuário cadastrado.</p>
+}
